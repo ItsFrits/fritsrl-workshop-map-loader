@@ -6,32 +6,26 @@ on:
       - 'v*'
 
 jobs:
-  build:
-    strategy:
-      matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
-
-    runs-on: ${{ matrix.os }}
-
+  build_windows_linux:
+    runs-on: windows-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Build app
+      - run: npm install
+      - run: npm run build -- --win --linux
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
-        run: npm run build
 
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+  build_mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          name: ${{ matrix.os }}-build
-          path: dist/
+          node-version: 20
+      - run: npm install
+      - run: npm run build -- --mac
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
