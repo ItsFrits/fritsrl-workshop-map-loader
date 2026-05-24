@@ -6,7 +6,7 @@ on:
       - 'v*'
 
 jobs:
-  build_windows_linux:
+  build_windows:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,7 +14,20 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npm run build -- --win --linux
+      - run: npm run build -- --win
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+  build_linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run build -- --linux
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
 
@@ -29,3 +42,4 @@ jobs:
       - run: npm run build -- --mac
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: false
