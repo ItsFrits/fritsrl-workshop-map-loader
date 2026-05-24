@@ -1,0 +1,940 @@
+<!--
+@%@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@@@                    @@@@@@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@
+@#@#%%%@@@@@%@@@@@@@@@@@@@@%@@@@@     @@@@@%#-@ @@@-@@*%@@@@@@     @@@@@@@%@@@@@@@@@@@@@@@@@@@@@@@%@
+@@@@@@@@@@@@%@@#@@@@@@@@@@@@@    @@@*              .        +@@@@@@@   @@@@@#@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@%@@@@@@@@   @%-     :             .     %%@=      @- @@   @@@@@@@@@@@@%@@@@@%@@@@@@
+@@@%@@#@@@@@@@@@@@@@@@@  @@:.    -     =.-:           =@%           @    *@  @@@@@@@@@@@@@@@@@@@@@@@
+%@@@@@@@@@@@@@%@@@@@  @#-     :     :       ..       %%        %     @@@@   *@  @@@@@@@@@@@@@@@@@@@@
+@@#%@@@@@@@@@@@@@@  @@    :                         *=        @  @ @ @     @ **#  @@@@@@%@@%@@%@@@@@
+@@@@@@@@@@@@@@@@  @:-    :: :          .- +                      @    @ @ #   =@**  @@@%@@@@@@@@@@@@
+@@@%@@@%@#@@@@  @. .+   :.                                        @@ @     @   #=#**  @@@@@@%@@@@@@@
+@@@@@@@@@%@@  @**#.@   -.  ::.                                @@    @       @   :  *+*  @@@@@@@@@@@@
+@@@@@@@@@@@  @       -+=:       -                          #         @ @.@*          :*  @@@@@@@@@@%
+@@@@@@@@@@ @ -@            #+                            @@       @     @              .  @@@@@@@@@@
+@@%@@@@@  * @%   -            .::                    @@        @ .  @    @+             =+  @@@@@@@@
+@@@@@@@  @      +         -         .                              @@@@@@@                   @@@@@@@
+@@@@@@  # .:@ @@    @@% =-#  +#@*@#+    =             @ @@@ @@@@@@@       @ * @@  %       =:  @@@@@@
+@@@@@  @:.     : - #=  *@ @@@@       @=@@@@@@@@@=   #% @  @@@           @@        @@ :         @@@@#
+@@@@  #::%@%%%. *@@@@@@              @@@         @@@@    @         @@@@         @*@% :          @@@@
+@@@% @-+    .:@@@               @@@                @    @@  @@    @@      @@@ @@@@@  # =        @@@@
+@@@    #%:%@.             @@@@@@@@       @@@@     @     @@@@@    @@          @@@@@@.     +:      @@@
+@@          * @@ @@@     @@@@@@  @ @    @@      @@@    @@:@@    @@@@              @#        +     @@
+@@ @-@@%     : @@@@             @@@          @@@@@    @@@@@    @@@%@@@@@@@@@@@     @    -=:   +%* @@
+@ @      %   @@@@            @@@@@        @@@@@@@    @@@#@@   @@@%   @@@@@       @@@            +  @
+@     :=    @            @@@@@@@@@        @@@@#@@   @@@@%@   @@@%   %@         @@@@-             + @
+          @ @         @@@@@@@@ @@    @@      @@@   @@@%+     @@@  %@     @ @@@@@@%           =  .*
+ @  *::    =@@@@     @@@%# .===@    @@@@@     @  @@@@+. %@@@@         @@@@   @@%+ .-            ::
+          *   @     @@@==-    *    @@@@*%@@@    @@@@@#-:@               @    @@%.       .=  :     @
+ @            @    @@@        @  @@@#:=  =*@@@@@  @@@ @  -@    @@@     @+   @@@#.                 @
+    =@%      @    @@*+****    *@@@%-       +#+@@@@@ @@@@@@    @    @ @@@    @@#    +          :   #
+            @   @@%+        @:#@ @@  @@     =  +*%@@@@%:@         @@@@@    @@@@     - #      -    %
+            * @ @@-         @  @*@      @@@@@@      *##@@       @@@@%%    @@    @ @ @ *=        : #
+            @ @@#.         @  @      @  @#%@@@@@@@@   *#    @     @%:%          @@@@@+          = @
+             @@*.        *   * @@@#@@   @#@@@@@@@@@@@@@    @@@@     @      @@@@@@%*+.:.
+@           **           @ @      @@  #@@@@@@@@@@@%@%@@@@@@*  @@@@    @%@@@@@@ %%#%*+          #%@ @
+@                   =%    .@ @        - #* @@@@@@@@@@@@@@@@@@@@  @@@@+  @@+                      @ @
+@                   *-    @   *  :         @ @    @@@@@@%%@@@@+*@ @@%@@@@ =                     +  @
+@@ .               @     -  @    @  #-        -  @@ @  @@@@@@@@  @ @   .=*.                     # @@
+@@@ :            +-     @@        -                         @@@@-@@                            @ @@@
+@@@  .            % @   @   .%  @@@@    @     @@@@@-@      *    -=@@+:                        =  @@@
+@@@@    *       *=    :+       @@  @   @    #@ .      @@@@@+@@@@*      ***          :           @@#@
+@@@@@ *  #:     *  @   @   %  @@@  @ @                @          #@@@*                       @ @@@@%
+@@@@@@ =    *  #  *@@   :@@   @@   @      @         *  @ =@#@@@ @   @  @@@*          :      @ @@@@@@
+@@@@@@@   .     +#@:@ .  %   @@@   @% *@ #@  @@   @      @% @ @@ @@@ @      @   @=*        - @@@@@@@
+@@#@@@@@   .  =  @* @+@ @ +*  *@  @   @  @+:+%@@ @@  +@  -@ @ @@ @@@@.@@@ @  @@     .       @@@@@@@@
+@@@@@@@@@                    @    . @@     %   . @%@@ @@@@@@   @ @  @ @- @ @@  @@@*        @@@@@@@@@
+@@@@@@@@@@@  *@ +              .  @    @@         @#= @ @@= -@@@@   @ @ @@  @   # @ @    @@@@@@@%@@%
+@@@@@@@@@@@@  +* @%- *      @   @% * @@@@@@@@          @   @@@@@  @@@@@  @@        @ *  @@@@@@@@@@@%
+@@@@@@@@@@@@@@   =* @@@    #. +@.@#    # @  @+@@@@%             @@@@@   @= # @     #  @@@@@@@@@@@@@%
+@%@@@@%@@@@@@@@@      @     .@@=@@@@    @@    @  @@@@@@@          @   @*@@@  @@*    @@@@@@%@%@@@@@@@
+@@@@@%@@@@@@@@@@@@    . @@@--@+**%@@@@@        @@@*   #@@@@@@@          * * %@@@  @@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@%@%@@@@  + =  -@@@@@%@@@@@@@@@@        @@@%    @@@@@@@             @@@@@@@@@@@@@@@@@@@@
+@@%@@@@@@@@@%@@@@@@@@@@    .   @@@@@@@@@@@@@@@@@@@       -@@@=    @@@@@@@    @@@@@@%@%@@@@@@@@@@@%@@
+@@@%@@@@@@@@@@%@@@@%%@@@@@  #=      %@@@@@%@@@@@@@@@@@@@       %@@@*+*-@  @@@@@@@@@@@@@@@@@@@@@@@@@@
+@@%@@@@@@@@@@@@@@@#@@@%@@@@@@   * :    -#@@@@@@%@@%@@@@@@@@. %::       @@@@@@@@@@@@@@@@@%%@@@@@@@@@@
+@@@@@%@@@@@@@@@%@@@@@@@@@@@@@@@@@     - =# *@@@@@@@@@@@@@@@@@%     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@#@@@@@@@@                    @@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maps | FritsRL Workshop Map Loader</title>
+  <link rel="stylesheet" href="../assets/css/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <script src="../assets/js/index.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <div class="header-logo">
+      <p class="version">v1.0.0</p>
+    </div>
+
+    <div class="tabs">
+      <a href="index.html" class="header-tab active">Maps</a>
+      <a href="playlists.html" class="header-tab">Playlists</a>
+      <a href="find-maps.html" class="header-tab">Find Maps</a>
+    </div>
+
+    <button class="random-map-button" title="Load a random map" style="display: none">
+      <i class="bi bi-shuffle"></i>
+      <span>Random Map</span>
+    </button>
+
+    <div class="icons">
+      <button class="select-maps-folder-button btn-select-folder" title="Select maps folder">
+        <i class="bi bi-folder2-open"></i>
+      </button>
+
+      <button class="refresh-button" title="Refresh maps">
+        <i class="bi bi-arrow-clockwise"></i>
+      </button>
+
+      <button class="settings-button" title="Settings">
+        <i class="bi bi-gear"></i>
+      </button>
+
+      <div class="window-controls">
+        <button class="btn-minimize">_</button>
+        <button class="btn-maximize"><i class="bi bi-square"></i></button>
+        <button class="btn-close"><i class="bi bi-x-lg"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="maps">
+      <section id="recently-played">
+        <div class="section-top">
+          <h2 class="section-title">Recently Played</h2>
+        </div>
+
+        <div class="map-cards-wrap" id="recently-played-wrap">
+          <div class="map-cards" id="recently-played-scroller">
+            <div class="map-card">
+              <div class="map-image-wrapper">
+                <img src="assets/images/maps/dfh-stadium.webp" class="map-image">
+
+                <div class="map-overlay">
+                  <div class="load-map">
+                    <i class="bi bi-rocket-takeoff"></i>
+                    Load Map
+                  </div>
+                </div>
+
+                <button class="edit-button">
+                  <i class="bi bi-pencil"></i>
+                </button>
+
+                <button class="favourite-button">
+                  <i class="bi bi-star"></i>
+                </button>
+              </div>
+
+              <div class="card-content">
+                <h3 class="map-name">DFH Stadium</h3>
+                <div class="author">
+                  <i class="bi bi-person"></i>
+                  Psyonix
+                </div>
+              </div>
+            </div>
+
+            <div class="map-card">
+              <div class="map-image-wrapper">
+                <img src="assets/images/maps/champions-field.webp" class="map-image">
+
+                <div class="map-overlay">
+                  <div class="load-map">
+                    <i class="bi bi-rocket-takeoff"></i>
+                    Load Map
+                  </div>
+                </div>
+
+                <button class="edit-button">
+                  <i class="bi bi-pencil"></i>
+                </button>
+
+                <button class="favourite-button">
+                  <i class="bi bi-star"></i>
+                </button>
+              </div>
+
+              <div class="card-content">
+                <h3 class="map-name">Champions Field</h3>
+                <div class="author">
+                  <i class="bi bi-person"></i>
+                  Psyonix
+                </div>
+              </div>
+            </div>
+
+            <div class="map-card">
+              <div class="map-image-wrapper">
+                <img src="assets/images/maps/aquadome.webp" class="map-image">
+
+                <div class="map-overlay">
+                  <div class="load-map">
+                    <i class="bi bi-rocket-takeoff"></i>
+                    Load Map
+                  </div>
+                </div>
+
+                <button class="edit-button">
+                  <i class="bi bi-pencil"></i>
+                </button>
+
+                <button class="favourite-button">
+                  <i class="bi bi-star-fill"></i>
+                </button>
+              </div>
+
+              <div class="card-content">
+                <h3 class="map-name">Aquadome</h3>
+                <div class="author">
+                  <i class="bi bi-person"></i>
+                  Psyonix
+                </div>
+              </div>
+            </div>
+
+            <div class="map-card">
+              <div class="map-image-wrapper">
+                <img src="assets/images/maps/beckwith-park.webp" class="map-image">
+
+                <div class="map-overlay">
+                  <div class="load-map">
+                    <i class="bi bi-rocket-takeoff"></i>
+                    Load Map
+                  </div>
+                </div>
+
+                <button class="edit-button">
+                  <i class="bi bi-pencil"></i>
+                </button>
+
+                <button class="favourite-button">
+                  <i class="bi bi-star"></i>
+                </button>
+              </div>
+
+              <div class="card-content">
+                <h3 class="map-name">Beckwith Park</h3>
+                <div class="author">
+                  <i class="bi bi-person"></i>
+                  Psyonix
+                </div>
+              </div>
+            </div>
+
+            <div class="map-card">
+              <div class="map-image-wrapper">
+                <img src="assets/images/maps/deadeye-canyon.webp" class="map-image">
+
+                <div class="map-overlay">
+                  <div class="load-map">
+                    <i class="bi bi-rocket-takeoff"></i>
+                    Load Map
+                  </div>
+                </div>
+
+                <button class="edit-button">
+                  <i class="bi bi-pencil"></i>
+                </button>
+
+                <button class="favourite-button">
+                  <i class="bi bi-star"></i>
+                </button>
+              </div>
+
+              <div class="card-content">
+                <h3 class="map-name">Deadeye Canyon</h3>
+                <div class="author">
+                  <i class="bi bi-person"></i>
+                  Psyonix
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="all-maps">
+        <div class="section-top">
+          <h2 class="section-title">
+            All Maps
+            <span class="map-count">(0)</span>
+          </h2>
+
+          <label class="map-search-bar">
+            <i class="bi bi-search"></i>
+            <input type="text" id="search-input" placeholder="Search local maps...">
+          </label>
+
+          <div class="filter-sort">
+            <button class="filter-button">
+              <i class="bi bi-filter"></i>
+              Filter
+            </button>
+
+            <button class="sort-button">
+              <i class="bi bi-sort-down"></i>
+              Sort
+            </button>
+          </div>
+        </div>
+
+        <div class="map-cards">
+          <div class="map-card">
+            <div class="map-image-wrapper">
+              <img src="assets/images/maps/aquadome.webp" class="map-image">
+
+              <div class="map-overlay">
+                <div class="load-map">
+                  <i class="bi bi-rocket-takeoff"></i>
+                  Load Map
+                </div>
+              </div>
+
+              <button class="edit-button">
+                <i class="bi bi-pencil"></i>
+              </button>
+
+              <button class="favourite-button">
+                <i class="bi bi-star-fill"></i>
+              </button>
+            </div>
+
+            <div class="card-content">
+              <h3 class="map-name">Aquadome</h3>
+              <div class="author">
+                <i class="bi bi-person"></i>
+                Psyonix
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-image-wrapper">
+              <img src="assets/images/maps/beckwith-park.webp" class="map-image">
+
+              <div class="map-overlay">
+                <div class="load-map">
+                  <i class="bi bi-rocket-takeoff"></i>
+                  Load Map
+                </div>
+              </div>
+
+              <button class="edit-button">
+                <i class="bi bi-pencil"></i>
+              </button>
+
+              <button class="favourite-button">
+                <i class="bi bi-star"></i>
+              </button>
+            </div>
+
+            <div class="card-content">
+              <h3 class="map-name">Beckwith Park</h3>
+              <div class="author">
+                <i class="bi bi-person"></i>
+                Psyonix
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-image-wrapper">
+              <img src="assets/images/maps/champions-field.webp" class="map-image">
+
+              <div class="map-overlay">
+                <div class="load-map">
+                  <i class="bi bi-rocket-takeoff"></i>
+                  Load Map
+                </div>
+              </div>
+
+              <button class="edit-button">
+                <i class="bi bi-pencil"></i>
+              </button>
+
+              <button class="favourite-button">
+                <i class="bi bi-star"></i>
+              </button>
+            </div>
+
+            <div class="card-content">
+              <h3 class="map-name">Champions Field</h3>
+              <div class="author">
+                <i class="bi bi-person"></i>
+                Psyonix
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-image-wrapper">
+              <img src="assets/images/maps/deadeye-canyon.webp" class="map-image">
+
+              <div class="map-overlay">
+                <div class="load-map">
+                  <i class="bi bi-rocket-takeoff"></i>
+                  Load Map
+                </div>
+              </div>
+
+              <button class="edit-button">
+                <i class="bi bi-pencil"></i>
+              </button>
+
+              <button class="favourite-button">
+                <i class="bi bi-star"></i>
+              </button>
+            </div>
+
+            <div class="card-content">
+              <h3 class="map-name">Deadeye Canyon</h3>
+              <div class="author">
+                <i class="bi bi-person"></i>
+                Psyonix
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-image-wrapper">
+              <img src="assets/images/maps/dfh-stadium.webp" class="map-image">
+
+              <div class="map-overlay">
+                <div class="load-map">
+                  <i class="bi bi-rocket-takeoff"></i>
+                  Load Map
+                </div>
+              </div>
+
+              <button class="edit-button">
+                <i class="bi bi-pencil"></i>
+              </button>
+
+              <button class="favourite-button">
+                <i class="bi bi-star"></i>
+              </button>
+            </div>
+
+            <div class="card-content">
+              <h3 class="map-name">DFH Stadium</h3>
+              <div class="author">
+                <i class="bi bi-person"></i>
+                Psyonix
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-image-wrapper">
+              <img src="assets/images/maps/estadio-vida.webp" class="map-image">
+
+              <div class="map-overlay">
+                <div class="load-map">
+                  <i class="bi bi-rocket-takeoff"></i>
+                  Load Map
+                </div>
+              </div>
+
+              <button class="edit-button">
+                <i class="bi bi-pencil"></i>
+              </button>
+
+              <button class="favourite-button">
+                <i class="bi bi-star"></i>
+              </button>
+            </div>
+
+            <div class="card-content">
+              <h3 class="map-name">Estadio Vida</h3>
+              <div class="author">
+                <i class="bi bi-person"></i>
+                Psyonix
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-image-wrapper">
+              <img src="assets/images/maps/farmstead.webp" class="map-image">
+
+              <div class="map-overlay">
+                <div class="load-map">
+                  <i class="bi bi-rocket-takeoff"></i>
+                  Load Map
+                </div>
+              </div>
+
+              <button class="edit-button">
+                <i class="bi bi-pencil"></i>
+              </button>
+
+              <button class="favourite-button">
+                <i class="bi bi-star"></i>
+              </button>
+            </div>
+
+            <div class="card-content">
+              <h3 class="map-name">Farmstead</h3>
+              <div class="author">
+                <i class="bi bi-person"></i>
+                Psyonix
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-image-wrapper">
+              <img src="assets/images/maps/forbidden-temple.webp" class="map-image">
+
+              <div class="map-overlay">
+                <div class="load-map">
+                  <i class="bi bi-rocket-takeoff"></i>
+                  Load Map
+                </div>
+              </div>
+
+              <button class="edit-button">
+                <i class="bi bi-pencil"></i>
+              </button>
+
+              <button class="favourite-button">
+                <i class="bi bi-star"></i>
+              </button>
+            </div>
+
+            <div class="card-content">
+              <h3 class="map-name">Forbidden Temple</h3>
+              <div class="author">
+                <i class="bi bi-person"></i>
+                Psyonix
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-image-wrapper">
+              <img src="assets/images/maps/mannfield.webp" class="map-image">
+
+              <div class="map-overlay">
+                <div class="load-map">
+                  <i class="bi bi-rocket-takeoff"></i>
+                  Load Map
+                </div>
+              </div>
+
+              <button class="edit-button">
+                <i class="bi bi-pencil"></i>
+              </button>
+
+              <button class="favourite-button">
+                <i class="bi bi-star"></i>
+              </button>
+            </div>
+
+            <div class="card-content">
+              <h3 class="map-name">Mannfield</h3>
+              <div class="author">
+                <i class="bi bi-person"></i>
+                Psyonix
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-image-wrapper">
+              <img src="assets/images/maps/neo-tokyo.webp" class="map-image">
+
+              <div class="map-overlay">
+                <div class="load-map">
+                  <i class="bi bi-rocket-takeoff"></i>
+                  Load Map
+                </div>
+              </div>
+
+              <button class="edit-button">
+                <i class="bi bi-pencil"></i>
+              </button>
+
+              <button class="favourite-button">
+                <i class="bi bi-star"></i>
+              </button>
+            </div>
+
+            <div class="card-content">
+              <h3 class="map-name">Neo Tokyo</h3>
+              <div class="author">
+                <i class="bi bi-person"></i>
+                Psyonix
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-image-wrapper">
+              <img src="assets/images/maps/neon-fields.webp" class="map-image">
+
+              <div class="map-overlay">
+                <div class="load-map">
+                  <i class="bi bi-rocket-takeoff"></i>
+                  Load Map
+                </div>
+              </div>
+
+              <button class="edit-button">
+                <i class="bi bi-pencil"></i>
+              </button>
+
+              <button class="favourite-button">
+                <i class="bi bi-star"></i>
+              </button>
+            </div>
+
+            <div class="card-content">
+              <h3 class="map-name">Neon Fields</h3>
+              <div class="author">
+                <i class="bi bi-person"></i>
+                Psyonix
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-image-wrapper">
+              <img src="assets/images/maps/rivals-arena.webp" class="map-image">
+
+              <div class="map-overlay">
+                <div class="load-map">
+                  <i class="bi bi-rocket-takeoff"></i>
+                  Load Map
+                </div>
+              </div>
+
+              <button class="edit-button">
+                <i class="bi bi-pencil"></i>
+              </button>
+
+              <button class="favourite-button">
+                <i class="bi bi-star"></i>
+              </button>
+            </div>
+
+            <div class="card-content">
+              <h3 class="map-name">rivals arena</h3>
+              <div class="author">
+                <i class="bi bi-person"></i>
+                psyonix
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-image-wrapper">
+              <img src="assets/images/maps/salty-shores.webp" class="map-image">
+
+              <div class="map-overlay">
+                <div class="load-map">
+                  <i class="bi bi-rocket-takeoff"></i>
+                  Load Map
+                </div>
+              </div>
+
+              <button class="edit-button">
+                <i class="bi bi-pencil"></i>
+              </button>
+
+              <button class="favourite-button">
+                <i class="bi bi-star"></i>
+              </button>
+            </div>
+
+            <div class="card-content">
+              <h3 class="map-name">salty shores</h3>
+              <div class="author">
+                <i class="bi bi-person"></i>
+                Psyonix
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-image-wrapper">
+              <img src="assets/images/maps/sovereign-heights.webp" class="map-image">
+
+              <div class="map-overlay">
+                <div class="load-map">
+                  <i class="bi bi-rocket-takeoff"></i>
+                  Load Map
+                </div>
+              </div>
+
+              <button class="edit-button">
+                <i class="bi bi-pencil"></i>
+              </button>
+
+              <button class="favourite-button">
+                <i class="bi bi-star"></i>
+              </button>
+            </div>
+
+            <div class="card-content">
+              <h3 class="map-name">sovereign heights</h3>
+              <div class="author">
+                <i class="bi bi-person"></i>
+                Psyonix
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-image-wrapper">
+              <img src="assets/images/maps/starbase-arc.webp" class="map-image">
+
+              <div class="map-overlay">
+                <div class="load-map">
+                  <i class="bi bi-rocket-takeoff"></i>
+                  Load Map
+                </div>
+              </div>
+
+              <button class="edit-button">
+                <i class="bi bi-pencil"></i>
+              </button>
+
+              <button class="favourite-button">
+                <i class="bi bi-star"></i>
+              </button>
+            </div>
+
+            <div class="card-content">
+              <h3 class="map-name">starbase arc</h3>
+              <div class="author">
+                <i class="bi bi-person"></i>
+                Psyonix
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-image-wrapper">
+              <img src="assets/images/maps/urban-central.webp" class="map-image">
+
+              <div class="map-overlay">
+                <div class="load-map">
+                  <i class="bi bi-rocket-takeoff"></i>
+                  Load Map
+                </div>
+              </div>
+
+              <button class="edit-button">
+                <i class="bi bi-pencil"></i>
+              </button>
+
+              <button class="favourite-button">
+                <i class="bi bi-star"></i>
+              </button>
+            </div>
+
+            <div class="card-content">
+              <h3 class="map-name">urban central</h3>
+              <div class="author">
+                <i class="bi bi-person"></i>
+                Psyonix
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-image-wrapper">
+              <img src="assets/images/maps/utopia-coliseum.webp" class="map-image">
+
+              <div class="map-overlay">
+                <div class="load-map">
+                  <i class="bi bi-rocket-takeoff"></i>
+                  Load Map
+                </div>
+              </div>
+
+              <button class="edit-button">
+                <i class="bi bi-pencil"></i>
+              </button>
+
+              <button class="favourite-button">
+                <i class="bi bi-star"></i>
+              </button>
+            </div>
+
+            <div class="card-content">
+              <h3 class="map-name">Utopia coliseum</h3>
+              <div class="author">
+                <i class="bi bi-person"></i>
+                Psyonix
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-image-wrapper">
+              <img src="assets/images/maps/wasteland.webp" class="map-image">
+
+              <div class="map-overlay">
+                <div class="load-map">
+                  <i class="bi bi-rocket-takeoff"></i>
+                  Load Map
+                </div>
+              </div>
+
+              <button class="edit-button">
+                <i class="bi bi-pencil"></i>
+              </button>
+
+              <button class="favourite-button">
+                <i class="bi bi-star"></i>
+              </button>
+            </div>
+
+            <div class="card-content">
+              <h3 class="map-name">Wasteland</h3>
+              <div class="author">
+                <i class="bi bi-person"></i>
+                Psyonix
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="auto-cycle">
+      <div class="top">
+        <div class="title">
+          <i class="bi bi-arrow-repeat"></i>
+          Auto-Cycle
+        </div>
+
+        <div class="active-indicator">
+          Active
+        </div>
+      </div>
+
+      <div class="current-queue">Current Queue</div>
+
+      <div class="map-queue">
+        <div class="map active">
+          <div class="map-image">
+            <img src="assets/images/maps/aquadome.webp">
+          </div>
+
+          <div class="text">
+            <div class="queue-status">Playing now</div>
+            <div class="map-name">Aqaudome</div>
+          </div>
+        </div>
+
+        <div class="map">
+          <div class="map-image">
+            <img src="assets/images/maps/beckwith-park.webp">
+          </div>
+
+          <div class="text">
+            <div class="queue-status">Up next</div>
+            <div class="map-name">Beckwith park</div>
+          </div>
+        </div>
+
+        <div class="map">
+          <div class="map-image">
+            <img src="assets/images/maps/champions-field.webp">
+          </div>
+
+          <div class="text">
+            <div class="queue-status">In queue</div>
+            <div class="map-name">Champions field</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cycle-controls">
+        <button class="next-map-button">
+          <i class="bi bi-skip-end"></i>
+          next map
+        </button>
+
+        <button class="shuffle-button">
+          <i class="bi bi-shuffle"></i>
+          shuffle
+        </button>
+
+        <button class="pause-button">
+          <i class="bi bi-pause-fill"></i>
+          <span>pause</span>
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal-overlay" id="settings-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button class="modal-close"><i class="bi bi-x-lg"></i></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="setting-group">
+          <h3>Paths</h3>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <span class="setting-label">Workshop Maps Folder</span>
+              <span class="setting-value" id="maps-folder-value">Not set</span>
+            </div>
+            <button class="btn-setting-select" id="btn-select-maps-folder">
+              <i class="bi bi-folder"></i>
+              Browse
+            </button>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <span class="setting-label">Rocket League Installation</span>
+              <span class="setting-value" id="rl-path-value">Not set</span>
+            </div>
+            <button class="btn-setting-select" id="btn-select-rl-path">
+              <i class="bi bi-folder"></i>
+              Browse
+            </button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3>Auto-Cycle</h3>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <span class="setting-label">Shuffle mode</span>
+              <span class="setting-description">Shuffle the entire queue or only maps that haven't played yet</span>
+            </div>
+            <div class="toggle-group" id="shuffle-mode">
+              <button class="toggle-option active" data-value="all">Entire queue</button>
+              <button class="toggle-option" data-value="unplayed">Unplayed only</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notifications" id="notifications"></div>
+</body>
+
+</html>
