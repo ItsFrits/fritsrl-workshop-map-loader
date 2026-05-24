@@ -61,6 +61,10 @@ contextBridge.exposeInMainWorld('electronAPI', {
   windowMinimize: () => ipcRenderer.send('window-minimize'),
   windowMaximize: () => ipcRenderer.send('window-maximize'),
   windowClose: () => ipcRenderer.send('window-close'),
+  // Updater
+  onUpdateAvailable: (callback) => ipcRenderer.on('update-available', (_, version) => callback(version)),
+  onUpdateDownloaded: (callback) => ipcRenderer.on('update-downloaded', callback),
+  installUpdate: () => ipcRenderer.send('install-update'),
   // Versie nummer
   getVersion: () => ipcRenderer.invoke('get-version'),
   // Custom maps folder

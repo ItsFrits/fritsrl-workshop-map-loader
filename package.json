@@ -4,12 +4,12 @@
   "description": "A desktop app for loading custom Rocket League workshop maps, and some extra features. This app automates file replacement since BakkesMod no longer works in the online version of the game",
   "main": "main.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "electron ."
+    "start": "cross-env NODE_ENV=development electron .",
+    "build": "electron-builder"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://ItsFrits@github.com/ItsFrits/fritsrl-workshop-map-loader.git"
+    "url": "git+https://github.com/ItsFrits/fritsrl-workshop-map-loader.git"
   },
   "keywords": [],
   "author": "",
@@ -23,6 +23,23 @@
     "chokidar": "^5.0.0",
     "cross-env": "^10.1.0",
     "electron": "^42.1.0",
+    "electron-builder": "^26.8.1",
     "electron-reloader": "^1.2.3"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.3"
+  },
+  "build": {
+    "appId": "com.fritsrl.workshopmaploader",
+    "productName": "FritsRL Workshop Map Loader",
+    "asar": true,
+    "publish": {
+      "provider": "github",
+      "owner": "ItsFrits",
+      "repo": "fritsrl-workshop-map-loader"
+    },
+    "win": {
+      "target": "nsis"
+    }
   }
 }

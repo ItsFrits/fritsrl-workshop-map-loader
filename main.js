@@ -55,11 +55,12 @@
 // @@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@#@@@@@@@@                    @@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@
 
 const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
-const chokidar = require('chokidar')
+const { autoUpdater } = require('electron-updater');
+const chokidar = require('chokidar');
 const path = require('path');
 const fs = require('fs');
 
-let mainWindow
+let mainWindow;
 
 //* Automatisch rocket league pad vinden. Melding wanneer niet gevonden
 const RL_COOKED_PATH = 'TAGame\\CookedPCConsole';
@@ -161,6 +162,21 @@ function createWindow() {
       mainWindow.webContents.reload()
     })
   }
+
+  // Update checker
+  autoUpdater.checkForUpdates()
+
+  autoUpdater.on('update-available', (info) => {
+    mainWindow.webContents.send('update-available', info.version)
+  })
+
+  autoUpdater.on('update-downloaded', () => {
+    mainWindow.webContents.send('update-downloaded')
+  })
+
+  autoUpdater.on('error', (err) => {
+    console.error('Update error:', err)
+  })
 }
 
 // openen
@@ -169,6 +185,11 @@ app.whenReady().then(() => {
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()
   })
+})
+
+// Updater
+ipcMain.on('install-update', () => {
+  autoUpdater.quitAndInstall()
 })
 
 //* Versie nummer in header
