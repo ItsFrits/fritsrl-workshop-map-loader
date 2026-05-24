@@ -67,12 +67,13 @@ contextBridge.exposeInMainWorld('electronAPI', {
   installUpdate: () => ipcRenderer.send('install-update'),
   // Versie nummer
   getVersion: () => ipcRenderer.invoke('get-version'),
-  // Custom maps folder
-  getMaps: (folderPath) => ipcRenderer.invoke('get-maps', folderPath),
-  selectFolder: () => ipcRenderer.invoke('select-folder'),
   // Rocket League pad
   detectRLPath: () => ipcRenderer.invoke('detect-rl-path'),
   selectRLPath: () => ipcRenderer.invoke('select-rl-path'),
+  // Custom maps folder
+  detectMapsFolder: (rlPath) => ipcRenderer.invoke('detect-maps-folder', rlPath),
+  getMaps: (folderPath) => ipcRenderer.invoke('get-maps', folderPath),
+  selectFolder: () => ipcRenderer.invoke('select-folder'),
   // Maps reload on file change
   watchMapsFolder: (folderPath) => ipcRenderer.invoke('watch-maps-folder', folderPath),
   onMapsFolderChanged: (callback) => ipcRenderer.on('maps-folder-changed', callback),

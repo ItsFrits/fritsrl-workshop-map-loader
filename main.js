@@ -65,10 +65,36 @@ let mainWindow;
 //* Automatisch rocket league pad vinden. Melding wanneer niet gevonden
 const RL_COOKED_PATH = 'TAGame\\CookedPCConsole';
 const RL_DEFAULT_PATHS = [
+  // Windows - Epic Games
   'C:\\Program Files\\Epic Games\\rocketleague',
-  'C:\\Program Files (x86)\\Steam\\steamapps\\common\\rocketleague',
+  'C:\\Program Files (x86)\\Epic Games\\rocketleague',
+
+  // Windows - Steam
   'C:\\Program Files\\Steam\\steamapps\\common\\rocketleague',
-];
+  'C:\\Program Files (x86)\\Steam\\steamapps\\common\\rocketleague',
+  'C:\\Program Files\\SteamLibrary\\steamapps\\common\\rocketleague',
+  'C:\\Program Files (x86)\\SteamLibrary\\steamapps\\common\\rocketleague',
+
+  // macOS - Steam
+  `${process.env.HOME}/Library/Application Support/Steam/steamapps/common/rocketleague`,
+
+  // macOS - Epic Games (via Legendary)
+  `${process.env.HOME}/Library/Application Support/legendary/installed/Sugar`,
+
+  // Linux - Steam (native)
+  `${process.env.HOME}/.steam/steam/steamapps/common/rocketleague`,
+  `${process.env.HOME}/.local/share/Steam/steamapps/common/rocketleague`,
+
+  // Linux - Steam (Flatpak)
+  `${process.env.HOME}/.var/app/com.valvesoftware.Steam/data/Steam/steamapps/common/rocketleague`,
+
+  // Linux - Heroic Launcher (Epic Games)
+  `${process.env.HOME}/Games/Heroic/rocketleague`,
+  `${process.env.HOME}/.local/share/heroic/legendaryConfig/legendary/installed/Sugar`,
+
+  // Linux - Lutris
+  `${process.env.HOME}/Games/rocketleague`,
+]
 
 function findRocketLeaguePath() {
   for (const p of RL_DEFAULT_PATHS) {
@@ -83,6 +109,18 @@ function findRocketLeaguePath() {
 ipcMain.handle('detect-rl-path', async () => {
   const found = findRocketLeaguePath()
   return found ? { success: true, path: found } : { success: false }
+})
+
+ipcMain.handle('detect-maps-folder', async (event, rlPath) => {
+  if (!rlPath) return { success: false }
+
+  const modsPath = path.join(rlPath, 'TAGame', 'CookedPCConsole', 'mods')
+
+  if (fs.existsSync(modsPath)) {
+    return { success: true, path: modsPath }
+  }
+
+  return { success: false }
 })
 
 ipcMain.handle('select-rl-path', async () => {

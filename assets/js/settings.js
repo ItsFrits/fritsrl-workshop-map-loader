@@ -6,10 +6,22 @@ async function initRLPath() {
 
   const result = await window.electronAPI.detectRLPath()
   if (result.success) {
-    rlPath = result.path
-    localStorage.setItem('rlPath', rlPath)
+    rlPath = result.path;
+    localStorage.setItem('rlPath', rlPath);
+
+    // Automatisch maps folder detecteren als die nog niet ingesteld is
+    if (!mapsFolder) {
+      const mapsResult = await window.electronAPI.detectMapsFolder(rlPath);
+
+      if (mapsResult.success) {
+        mapsFolder = mapsResult.path;
+        localStorage.setItem('mapsFolder', mapsFolder);
+        createToast('success', 'Maps folder found!', `BakkesMod mods folder detected at: ${mapsFolder}`);
+        loadMaps();
+      }
+    }
   } else {
-    showRLNotFoundToast()
+    showRLNotFoundToast();
   }
 }
 
