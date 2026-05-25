@@ -239,8 +239,15 @@ document.querySelector('.shuffle-button').addEventListener('click', () => {
 
   const shuffleMode = localStorage.getItem('shuffleMode') || 'all'
 
-  if (shuffleMode === 'all' || !cycleActive) {
-    const currentMap = cycleActive ? cycleQueue[cycleCurrentIndex] : null
+  if (!cycleActive) {
+    // Auto-cycle niet actief, shuffle gewoon alles
+    for (let i = cycleQueue.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cycleQueue[i], cycleQueue[j]] = [cycleQueue[j], cycleQueue[i]]
+    }
+  } else if (shuffleMode === 'all') {
+    // Hele queue shufflen, huidige map bovenaan houden
+    const currentMap = cycleQueue[cycleCurrentIndex]
     const rest = cycleQueue.filter((_, i) => i !== cycleCurrentIndex)
 
     for (let i = rest.length - 1; i > 0; i--) {
@@ -248,9 +255,10 @@ document.querySelector('.shuffle-button').addEventListener('click', () => {
       [rest[i], rest[j]] = [rest[j], rest[i]]
     }
 
-    cycleQueue = currentMap ? [currentMap, ...rest] : rest
+    cycleQueue = [currentMap, ...rest]
     cycleCurrentIndex = 0
   } else {
+    // Alleen unplayed maps shufflen
     const played = cycleQueue.slice(0, cycleCurrentIndex + 1)
     const unplayed = cycleQueue.slice(cycleCurrentIndex + 1)
 
