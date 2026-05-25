@@ -235,6 +235,12 @@ app.whenReady().then(() => {
   })
 })
 
+// Plaatjes fixen omdat server geen SSL certificaat heeft
+app.on('certificate-error', (event, webContents, url, error, certificate, callback) => {
+  event.preventDefault()
+  callback(true)
+})
+
 // Updater
 ipcMain.on('install-update', () => {
   autoUpdater.quitAndInstall()
