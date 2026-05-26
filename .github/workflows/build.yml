@@ -14,7 +14,7 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npm run build -- --win
+      - run: npm run release -- --win
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
           CSC_IDENTITY_AUTO_DISCOVERY: false
@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npm run build -- --linux
+      - run: npm run release -- --linux
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
 
@@ -39,7 +39,7 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npm run build -- --mac
+      - run: npm run release -- --mac
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
           CSC_IDENTITY_AUTO_DISCOVERY: false
