@@ -95,8 +95,8 @@
 
   /** Cards */
   /* Card borders */
-  --card-border: 1px solid var(--border-color);
-  --card-border-hover: 1px solid var(--border-color-hover);
+  --card-border: 2px solid var(--border-color);
+  --card-border-hover: 2px solid var(--border-color-hover);
   --card-border-radius: 15px;
   --card-height: 150px;
   --card-gap: 20px;

@@ -62,10 +62,87 @@ const chokidar = require('chokidar');
 const path = require('path');
 const fs = require('fs');
 
+//* Venster aanmaken en openen
+// aanmaken
 let mainWindow;
+function createWindow() {
+  mainWindow = new BrowserWindow({
+    width: 1400,
+    height: 900,
+    minWidth: 900,
+    minHeight: 500,
+    icon: path.join(__dirname, 'assets/images/icon.png'),
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      nodeIntegration: false
+    },
+    frame: false,
+    backgroundColor: '#0d0d0d'
+  })
+
+  mainWindow.loadFile('index.html')
+
+  if (process.env.NODE_ENV !== 'production') {
+    mainWindow.webContents.on('did-finish-load', () => {
+      // mainWindow.webContents.openDevTools()
+    })
+
+    const chokidar = require('chokidar')
+    chokidar.watch('.', {
+      ignored: /(node_modules|\.git)/,
+      persistent: true
+    }).on('change', (path) => {
+      console.log(`File changed: ${path}`)
+      mainWindow.webContents.reload()
+    })
+  }
+
+  autoUpdater.setFeedURL({
+    provider: 'github',
+    owner: 'ItsFrits',
+    repo: 'fritsrl-workshop-map-loader',
+    private: true,
+    token: process.env.GH_TOKEN
+  })
+
+  // Update checker
+  autoUpdater.checkForUpdates()
+
+  autoUpdater.on('update-available', (info) => {
+    mainWindow.webContents.send('update-available', info.version)
+  })
+
+  autoUpdater.on('update-downloaded', () => {
+    mainWindow.webContents.send('update-downloaded')
+  })
+
+  autoUpdater.on('error', (err) => {
+    console.error('Update error:', err)
+  })
+}
+
+// openen
+app.whenReady().then(() => {
+  createWindow()
+  app.on('activate', () => {
+    if (BrowserWindow.getAllWindows().length === 0) createWindow()
+  })
+})
+
+//* Venster controls
+ipcMain.on('window-minimize', () => mainWindow.minimize())
+ipcMain.on('window-maximize', () => {
+  if (mainWindow.isMaximized()) {
+    mainWindow.unmaximize()
+  } else {
+    mainWindow.maximize()
+  }
+})
+ipcMain.on('window-close', () => mainWindow.close())
 
 //* Automatisch rocket league pad vinden. Melding wanneer niet gevonden
-const RL_COOKED_PATH = 'TAGame\\CookedPCConsole';
+const RL_COOKED_PATH = path.join('TAGame', 'CookedPCConsole');
 const RL_DEFAULT_PATHS = [
   // Windows - Epic Games
   'C:\\Program Files\\Epic Games\\rocketleague',
@@ -155,84 +232,6 @@ ipcMain.handle('load-map', async (event, { upkFilePath, rlPath }) => {
   } catch (err) {
     return { success: false, error: err.message }
   }
-})
-
-//* Venster controls
-ipcMain.on('window-minimize', () => mainWindow.minimize())
-ipcMain.on('window-maximize', () => {
-  if (mainWindow.isMaximized()) {
-    mainWindow.unmaximize()
-  } else {
-    mainWindow.maximize()
-  }
-})
-ipcMain.on('window-close', () => mainWindow.close())
-
-//* Venster aanmaken en openen
-// aanmaken
-function createWindow() {
-  mainWindow = new BrowserWindow({
-    width: 1400,
-    height: 900,
-    minWidth: 900,
-    minHeight: 500,
-    icon: path.join(__dirname, 'assets/images/icon.png'),
-    webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
-      contextIsolation: true,
-      nodeIntegration: false
-    },
-    frame: false,
-    backgroundColor: '#0d0d0d'
-  })
-
-  mainWindow.loadFile('index.html')
-
-  if (process.env.NODE_ENV !== 'production') {
-    mainWindow.webContents.on('did-finish-load', () => {
-      // mainWindow.webContents.openDevTools()
-    })
-
-    const chokidar = require('chokidar')
-    chokidar.watch('.', {
-      ignored: /(node_modules|\.git)/,
-      persistent: true
-    }).on('change', (path) => {
-      console.log(`File changed: ${path}`)
-      mainWindow.webContents.reload()
-    })
-  }
-
-  autoUpdater.setFeedURL({
-    provider: 'github',
-    owner: 'ItsFrits',
-    repo: 'fritsrl-workshop-map-loader',
-    private: true,
-    token: process.env.GH_TOKEN
-  })
-
-  // Update checker
-  autoUpdater.checkForUpdates()
-
-  autoUpdater.on('update-available', (info) => {
-    mainWindow.webContents.send('update-available', info.version)
-  })
-
-  autoUpdater.on('update-downloaded', () => {
-    mainWindow.webContents.send('update-downloaded')
-  })
-
-  autoUpdater.on('error', (err) => {
-    console.error('Update error:', err)
-  })
-}
-
-// openen
-app.whenReady().then(() => {
-  createWindow()
-  app.on('activate', () => {
-    if (BrowserWindow.getAllWindows().length === 0) createWindow()
-  })
 })
 
 // Plaatjes fixen omdat server geen SSL certificaat heeft
