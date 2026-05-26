@@ -54,8 +54,6 @@
 // @@@@@%@@@@@@@@@%@@@@@@@@@@@@@@@@@     - =# *@@@@@@@@@@@@@@@@@%     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 // @@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@#@@@@@@@@                    @@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@
 
-require('dotenv').config();
-
 const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
 const { autoUpdater } = require('electron-updater');
 const chokidar = require('chokidar');
@@ -101,9 +99,7 @@ function createWindow() {
   autoUpdater.setFeedURL({
     provider: 'github',
     owner: 'ItsFrits',
-    repo: 'fritsrl-workshop-map-loader',
-    private: true,
-    token: process.env.GH_TOKEN
+    repo: 'fritsrl-workshop-map-loader'
   })
 
   // Update checker
