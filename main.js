@@ -314,7 +314,6 @@ ipcMain.handle('get-maps', async (event, folderPath) => {
 let mapFolderWatcher = null
 
 ipcMain.handle('watch-maps-folder', (event, folderPath) => {
-  // Stop vorige watcher als die er is
   if (mapFolderWatcher) {
     mapFolderWatcher.close()
   }
@@ -323,33 +322,22 @@ ipcMain.handle('watch-maps-folder', (event, folderPath) => {
     depth: 1,
     ignoreInitial: true,
     usePolling: false,
+    followSymlinks: false,
     awaitWriteFinish: {
       stabilityThreshold: 1000,
       pollInterval: 100
     },
     ignored: (filePath) => {
-      // Alleen mappen bewaken, geen individuele bestanden
       const rel = path.relative(folderPath, filePath)
       const parts = rel.split(path.sep)
       return parts.length > 2
     }
   })
 
-  mapFolderWatcher.on('addDir', () => {
-    mainWindow.webContents.send('maps-folder-changed')
-  })
-
-  mapFolderWatcher.on('add', () => {
-    mainWindow.webContents.send('maps-folder-changed')
-  })
-
-  mapFolderWatcher.on('unlink', () => {
-    mainWindow.webContents.send('maps-folder-changed')
-  })
-
-  mapFolderWatcher.on('unlinkDir', () => {
-    mainWindow.webContents.send('maps-folder-changed')
-  })
+  mapFolderWatcher.on('addDir', () => mainWindow.webContents.send('maps-folder-changed'))
+  mapFolderWatcher.on('add', () => mainWindow.webContents.send('maps-folder-changed'))
+  mapFolderWatcher.on('unlink', () => mainWindow.webContents.send('maps-folder-changed'))
+  mapFolderWatcher.on('unlinkDir', () => mainWindow.webContents.send('maps-folder-changed'))
 
   return true
 })
