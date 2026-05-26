@@ -4,8 +4,21 @@ const path = require('path')
 const asar = require('@electron/asar')
 
 exports.default = async function(context) {
-  const asarPath = path.join(context.appOutDir, 'resources', 'app.asar')
-  const extractPath = path.join(context.appOutDir, 'resources', 'app-temp')
+  // macOS heeft een andere mapstructuur
+  let asarPath
+  if (context.packager.platform.name === 'mac') {
+    const appName = context.packager.appInfo.productFilename
+    asarPath = path.join(context.appOutDir, `${appName}.app`, 'Contents', 'Resources', 'app.asar')
+  } else {
+    asarPath = path.join(context.appOutDir, 'resources', 'app.asar')
+  }
+
+  if (!fs.existsSync(asarPath)) {
+    console.log('app.asar not found, skipping obfuscation')
+    return
+  }
+
+  const extractPath = path.join(context.appOutDir, 'app-temp')
 
   console.log('Extracting asar...')
   asar.extractAll(asarPath, extractPath)
