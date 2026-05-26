@@ -320,11 +320,18 @@ ipcMain.handle('watch-maps-folder', (event, folderPath) => {
   }
 
   mapFolderWatcher = chokidar.watch(folderPath, {
-    depth: 2,
+    depth: 1,
     ignoreInitial: true,
+    usePolling: false,
     awaitWriteFinish: {
       stabilityThreshold: 1000,
       pollInterval: 100
+    },
+    ignored: (filePath) => {
+      // Alleen mappen bewaken, geen individuele bestanden
+      const rel = path.relative(folderPath, filePath)
+      const parts = rel.split(path.sep)
+      return parts.length > 2
     }
   })
 
