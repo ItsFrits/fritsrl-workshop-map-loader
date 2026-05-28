@@ -334,6 +334,10 @@ ipcMain.handle('watch-maps-folder', (event, folderPath) => {
     }
   })
 
+  mapFolderWatcher.on('error', (error) => {
+    console.log('Watcher error (ignored):', error.message);
+  })
+
   mapFolderWatcher.on('addDir', () => mainWindow.webContents.send('maps-folder-changed'))
   mapFolderWatcher.on('add', () => mainWindow.webContents.send('maps-folder-changed'))
   mapFolderWatcher.on('unlink', () => mainWindow.webContents.send('maps-folder-changed'))
