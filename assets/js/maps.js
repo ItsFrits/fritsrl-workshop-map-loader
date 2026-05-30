@@ -1,17 +1,25 @@
-let currentMaps = []
-let mapsFolder = localStorage.getItem('mapsFolder') || null
-let currentSort = 'az'
+let currentMaps = [];
+let mapsFolder = localStorage.getItem('mapsFolder') || null;
+let currentSort = 'az';
+
+function normalizePath(p) {
+  return p ? p.replace(/\\/g, '/') : p;
+}
 
 function getFavourites() {
-  return JSON.parse(localStorage.getItem('favourites') || '[]')
+  return JSON.parse(localStorage.getItem('favourites') || '[]');
+}
+
+function isFavourite(upkFile) {
+  return getFavourites().some(f => normalizePath(f.upkFile) === normalizePath(upkFile));
 }
 
 function toggleFavourite(map) {
-  let favourites = getFavourites()
-  const isFav = favourites.some(f => f.upkFile === map.upkFile)
+  let favourites = getFavourites();
+  const isFav = favourites.some(f => normalizePath(f.upkFile) === normalizePath(map.upkFile));
 
   if (isFav) {
-    favourites = favourites.filter(f => f.upkFile !== map.upkFile)
+    favourites = favourites.filter(f => normalizePath(f.upkFile) !== normalizePath(map.upkFile));
   } else {
     favourites.push({
       name: map.name,
@@ -19,17 +27,18 @@ function toggleFavourite(map) {
       upkFile: map.upkFile,
       image: map.image,
       previewUrl: map.previewUrl
-    })
+    });
   }
 
-  localStorage.setItem('favourites', JSON.stringify(favourites))
-  return !isFav
+  localStorage.setItem('favourites', JSON.stringify(favourites));
+
+  return !isFav;
 }
 
 function createMapCard(map) {
   const card = document.createElement('div');
   card.className = 'map-card';
-  card.draggable = true
+  card.draggable = true;
   card.addEventListener('dragstart', (e) => {
     e.dataTransfer.setData('map-data', JSON.stringify({
       name: map.name,
@@ -37,11 +46,11 @@ function createMapCard(map) {
       upkFile: map.upkFile,
       image: map.image,
       previewUrl: map.previewUrl
-    }))
-    e.dataTransfer.effectAllowed = 'copy'
-    card.classList.add('dragging')
+    }));
+    e.dataTransfer.effectAllowed = 'copy';
+    card.classList.add('dragging');
   })
-  card.addEventListener('dragend', () => card.classList.remove('dragging'))
+  card.addEventListener('dragend', () => card.classList.remove('dragging'));
   card.dataset.mapPath = map.upkFile;
   card.dataset.mapName = map.name;
 
@@ -51,7 +60,7 @@ function createMapCard(map) {
       ? map.previewUrl
       : 'assets/images/placeholder.png'
 
-  const isFav = getFavourites().some(f => f.upkFile === map.upkFile)
+  const isFav = isFavourite(map.upkFile);
 
   card.innerHTML = `
     <div class="map-image-wrapper">
@@ -86,12 +95,34 @@ function createMapCard(map) {
 
   card.querySelector('.favourite-button').addEventListener('click', (e) => {
     e.stopPropagation()
-    const isFavNow = toggleFavourite(map)
-    const icon = card.querySelector('.favourite-button i')
-    icon.className = `bi bi-star${isFavNow ? '-fill' : ''}`
+
+    console.log('=== FAVOURITE CLICKED ===')
+    console.log('Map:', map.name)
+    console.log('upkFile:', map.upkFile)
+    console.log('Favourites before:', getFavourites().map(f => f.name))
+
+    toggleFavourite(map)
+
+    console.log('Favourites after:', getFavourites().map(f => f.name))
+    console.log('currentMaps upkFiles:', currentMaps.map(m => m.upkFile))
+    console.log('Match found:', currentMaps.some(m => m.upkFile === map.upkFile))
+
+    // Nieuwe logs
+    const favsAfter = getFavourites()
+    console.log('isFavourite check for each currentMap:')
+    currentMaps.forEach(m => {
+      console.log(m.name, '→', isFavourite(m.upkFile))
+    })
+
     renderAllMaps(currentMaps)
-    const recents = JSON.parse(localStorage.getItem('recentlyPlayed') || '[]')
-    renderRecentlyPlayed(recents)
+
+    // Check na renderAllMaps
+    console.log('Stars in all-maps after render:')
+    document.querySelectorAll('#all-maps .favourite-button i').forEach((icon, i) => {
+      console.log(i, icon.className)
+    })
+
+    loadRecentlyPlayed()
   })
 
   return card
@@ -111,8 +142,8 @@ function renderAllMaps(maps) {
   })
 
   const final = [
-    ...sorted.filter(m => favPaths.includes(m.upkFile)),
-    ...sorted.filter(m => !favPaths.includes(m.upkFile))
+    ...sorted.filter(m => isFavourite(m.upkFile)),
+    ...sorted.filter(m => !isFavourite(m.upkFile))
   ]
 
   final.forEach(map => container.appendChild(createMapCard(map)))

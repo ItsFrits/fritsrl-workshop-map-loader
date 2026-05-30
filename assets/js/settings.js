@@ -58,9 +58,21 @@ settingsModal.addEventListener('click', (e) => {
 document.getElementById('btn-select-maps-folder').addEventListener('click', async () => {
   const folder = await window.electronAPI.selectFolder()
   if (folder) {
+    const oldFolder = mapsFolder
+
     mapsFolder = folder
     localStorage.setItem('mapsFolder', folder)
     mapsFolderValue.textContent = folder
+
+    // Wis recents en favourites als de folder verandert
+    if (oldFolder && oldFolder !== folder) {
+      localStorage.removeItem('recentlyPlayed')
+      localStorage.removeItem('favourites')
+      localStorage.removeItem('cycleQueue')
+      renderRecentlyPlayed([])
+      createToast('info', 'Library cleared', 'Recently played, favourites and queue have been reset because the maps folder changed.')
+    }
+
     loadMaps()
     createToast('success', 'Maps folder set!', folder)
   }

@@ -240,7 +240,7 @@ document.querySelector('.shuffle-button').addEventListener('click', () => {
   const shuffleMode = localStorage.getItem('shuffleMode') || 'all'
 
   if (!cycleActive) {
-    // Auto-cycle niet actief, shuffle gewoon alles
+    // Auto-cycle niet actief, shuffle alles
     for (let i = cycleQueue.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [cycleQueue[i], cycleQueue[j]] = [cycleQueue[j], cycleQueue[i]]
