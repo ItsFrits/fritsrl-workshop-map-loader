@@ -95,33 +95,8 @@ function createMapCard(map) {
 
   card.querySelector('.favourite-button').addEventListener('click', (e) => {
     e.stopPropagation()
-
-    console.log('=== FAVOURITE CLICKED ===')
-    console.log('Map:', map.name)
-    console.log('upkFile:', map.upkFile)
-    console.log('Favourites before:', getFavourites().map(f => f.name))
-
     toggleFavourite(map)
-
-    console.log('Favourites after:', getFavourites().map(f => f.name))
-    console.log('currentMaps upkFiles:', currentMaps.map(m => m.upkFile))
-    console.log('Match found:', currentMaps.some(m => m.upkFile === map.upkFile))
-
-    // Nieuwe logs
-    const favsAfter = getFavourites()
-    console.log('isFavourite check for each currentMap:')
-    currentMaps.forEach(m => {
-      console.log(m.name, '→', isFavourite(m.upkFile))
-    })
-
     renderAllMaps(currentMaps)
-
-    // Check na renderAllMaps
-    console.log('Stars in all-maps after render:')
-    document.querySelectorAll('#all-maps .favourite-button i').forEach((icon, i) => {
-      console.log(i, icon.className)
-    })
-
     loadRecentlyPlayed()
   })
 
