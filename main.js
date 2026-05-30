@@ -81,7 +81,7 @@ function createWindow() {
 
   mainWindow.loadFile('index.html')
 
-  if (process.env.NODE_ENV !== 'production') {
+  if (process.env.NODE_ENV === 'development') {
     mainWindow.webContents.on('did-finish-load', () => {
       // mainWindow.webContents.openDevTools()
     })
