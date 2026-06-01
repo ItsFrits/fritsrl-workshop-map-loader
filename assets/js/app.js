@@ -26,13 +26,12 @@ function initScrollShadow(wrapperId, scrollerId) {
   updateShadows()
 }
 
-// Folder knop in header
+// Folder knop in header (open maps folder)
 document.querySelector('.btn-select-folder')?.addEventListener('click', async () => {
-  const folder = await window.electronAPI.selectFolder()
-  if (folder) {
-    mapsFolder = folder
-    localStorage.setItem('mapsFolder', folder)
-    loadMaps()
+  if (mapsFolder) {
+    await window.electronAPI.openMapsFolder(mapsFolder)
+  } else {
+    createToast('warning', 'No maps folder set', 'Set your maps folder in Settings first.')
   }
 })
 

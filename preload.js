@@ -74,6 +74,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   detectMapsFolder: (rlPath) => ipcRenderer.invoke('detect-maps-folder', rlPath),
   getMaps: (folderPath) => ipcRenderer.invoke('get-maps', folderPath),
   selectFolder: () => ipcRenderer.invoke('select-folder'),
+  openMapsFolder: (folderPath) => ipcRenderer.invoke('open-maps-folder', folderPath),
   // Maps reload on file change
   watchMapsFolder: (folderPath) => ipcRenderer.invoke('watch-maps-folder', folderPath),
   onMapsFolderChanged: (callback) => ipcRenderer.on('maps-folder-changed', callback),

@@ -214,6 +214,11 @@ ipcMain.handle('select-rl-path', async () => {
   return { success: true, path: result.filePaths[0] }
 })
 
+ipcMain.handle('open-maps-folder', async (event, folderPath) => {
+  if (!folderPath) return
+  shell.openPath(folderPath)
+})
+
 //* Map inladen als erop geklikt wordt
 ipcMain.handle('load-map', async (event, { upkFilePath, rlPath }) => {
   try {
