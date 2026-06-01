@@ -52,7 +52,14 @@
     },
     "linux": {
       "target": "AppImage",
-      "icon": "assets/icons/icon.png"
+      "icon": "assets/icons/icon.png",
+      "category": "Utility",
+      "desktop": {
+        "Name": "FritsRL Workshop Map Loader",
+        "Comment": "Load custom Rocket League workshop maps",
+        "Categories": "Utility;Game;",
+        "StartupWMClass": "fritsrl-workshop-map-loader"
+      }
     }
   }
 }
