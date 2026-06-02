@@ -71,7 +71,7 @@ function createMapCard(map) {
           Load Map
         </div>
       </div>
-      <button class="edit-button">
+      <button class="edit-button" style="display: none;">
         <i class="bi bi-pencil"></i>
       </button>
       <button class="favourite-button">

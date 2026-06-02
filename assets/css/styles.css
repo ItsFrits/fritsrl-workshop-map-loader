@@ -466,7 +466,7 @@ body {
     padding: 12px;
     color: #fff;
     margin-bottom: 10px;
-    width: 340px;
+    min-width: 340px;
     display: grid;
     grid-template-columns: 45px 1fr 30px;
     border-radius: 10px;
