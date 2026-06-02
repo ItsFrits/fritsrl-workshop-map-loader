@@ -57,6 +57,9 @@
 const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
 const { autoUpdater } = require('electron-updater');
 const chokidar = require('chokidar');
+const AdmZip = require('adm-zip');
+const https = require('https');
+const http = require('http');
 const path = require('path');
 const fs = require('fs');
 
@@ -252,68 +255,175 @@ ipcMain.handle('get-version', () => app.getVersion())
 //* Maps folder uitlezen
 ipcMain.handle('get-maps', async (event, folderPath) => {
   try {
-    const files = fs.readdirSync(folderPath)
-    const mapFolders = files.filter(f => {
-      const fullPath = path.join(folderPath, f)
-      return fs.statSync(fullPath).isDirectory()
-    })
+    const files = fs.readdirSync(folderPath);
 
-    const maps = mapFolders.map(folder => {
-      const folderFullPath = path.join(folderPath, folder)
-      const filesInFolder = fs.readdirSync(folderFullPath)
+    const maps = [];
 
-      const upkFile = filesInFolder.find(f => f.endsWith('.upk'))
-      const imageFile = filesInFolder.find(f => f.match(/\.(jpg|jpeg|png|webp)$/i))
-      const jsonFile = filesInFolder.find(f => f.endsWith('.json'))
+    for (const file of files) {
+      const fullPath = path.join(folderPath, file);
+      const stat = fs.statSync(fullPath);
 
-      // JSON uitlezen
-      let mapInfo = { title: folder, author: 'Unknown', description: '', previewUrl: null }
-      if (jsonFile) {
-        const jsonContent = fs.readFileSync(path.join(folderFullPath, jsonFile), 'utf-8')
-        try {
-          const fixedContent = jsonContent
-            .replace(/https:\s+\/\//g, 'https://')
-            .replace(/[\r\n]+/g, ' ')
-            .replace(/,\s*}/g, '}')
-
-          const parsed = JSON.parse(fixedContent)
-          mapInfo = {
-            title: parsed.Title || folder,
-            author: parsed.Author || 'Unknown',
-            description: parsed.Description || '',
-            previewUrl: parsed.PreviewUrl || null
-          }
-        } catch (e) {
-          // JSON te kapot, regex fallback
-          const titleMatch = jsonContent.match(/"Title"\s*:\s*"([^"]+)"/)
-          const authorMatch = jsonContent.match(/"Author"\s*:\s*"([^"]+)"/)
-          const previewMatch = jsonContent.match(/"PreviewUrl"\s*:\s*"([^"]+)"/)
-
-          mapInfo = {
-            title: titleMatch?.[1] || folder,
-            author: authorMatch?.[1] || 'Unknown',
-            description: '',
-            previewUrl: previewMatch?.[1]?.replace(/https:\s+\/\//, 'https://') || null
-          }
-        }
+      if (stat.isDirectory()) {
+        // Zoek recursief naar upk bestand
+        const mapData = await findMapInFolder(fullPath, file);
+        if (mapData) maps.push(mapData);
+      } else if (file.endsWith('.zip')) {
+        // Zip bestand uitpakken en zoeken naar upk
+        const mapData = findMapInZip(fullPath, folderPath);
+        if (mapData) maps.push(mapData);
       }
-
-      return {
-        name: mapInfo.title,
-        author: mapInfo.author,
-        description: mapInfo.description,
-        path: folderFullPath,
-        upkFile: upkFile ? path.join(folderFullPath, upkFile) : null,
-        image: imageFile ? path.join(folderFullPath, imageFile) : null,
-        previewUrl: mapInfo.previewUrl
-      }
-    }).filter(m => m.upkFile)
+    }
 
     return { success: true, maps }
   } catch (err) {
     return { success: false, error: err.message }
   }
 })
+
+function findUpkRecursive(dirPath, depth = 0) {
+  if (depth > 3) return null;
+
+  const files = fs.readdirSync(dirPath);
+
+  // Zoek .upk en .udk bestanden
+  const mapFile = files.find(f => f.endsWith('.upk') || f.endsWith('.udk'));
+  if (mapFile) return path.join(dirPath, mapFile);
+
+  for (const f of files) {
+    const fullPath = path.join(dirPath, f);
+
+    if (fs.statSync(fullPath).isDirectory()) {
+      const found = findUpkRecursive(fullPath, depth + 1);
+
+      if (found) return found;
+    }
+  }
+
+  return null
+}
+
+async function findMapInFolder(folderPath, folderName) {
+  const filesInFolder = fs.readdirSync(folderPath)
+
+  const upkFile = findUpkRecursive(folderPath)
+  if (!upkFile) return null
+
+  // Afbeelding zoeken - direct in map
+  const imageFile = filesInFolder.find(f => f.match(/\.(jpg|jpeg|png|webp)$/i))
+  const jsonFile = filesInFolder.find(f => f.endsWith('.json'))
+
+  const mapInfo = parseMapJson(jsonFile ? path.join(folderPath, jsonFile) : null, folderName)
+
+  // Lokale afbeelding > previewUrl uit JSON > null (placeholder)
+  let image = imageFile ? path.join(folderPath, imageFile) : null
+
+  // Als er geen lokale afbeelding is maar wel een previewUrl, download dan de afbeelding
+  if (!image && mapInfo.previewUrl) {
+    const cachedImage = await downloadPreviewImage(mapInfo.previewUrl, folderPath);
+    if (cachedImage) image = cachedImage;
+  }
+
+  return {
+    name: mapInfo.title,
+    author: mapInfo.author,
+    description: mapInfo.description,
+    path: folderPath,
+    upkFile,
+    image,
+    previewUrl: mapInfo.previewUrl
+  }
+}
+
+function findMapInZip(zipPath, extractBasePath) {
+  try {
+    const zip = new AdmZip(zipPath)
+    const entries = zip.getEntries()
+
+    // Zoek upk bestand in zip
+    const upkEntry = entries.find(e => e.entryName.endsWith('.upk'))
+    if (!upkEntry) return null
+
+    // Zip uitpakken naar een map met dezelfde naam als de zip
+    const zipName = path.basename(zipPath, '.zip')
+    const extractPath = path.join(extractBasePath, zipName)
+
+    if (!fs.existsSync(extractPath)) {
+      zip.extractAllTo(extractPath, true)
+    }
+
+    // Verwijder originele zip bestand
+    fs.unlinkSync(zipPath)
+
+    return findMapInFolder(extractPath, zipName)
+  } catch (e) {
+    console.error('Failed to extract zip:', zipPath, e.message)
+    return null
+  }
+}
+
+function parseMapJson(jsonPath, fallbackName) {
+  const defaultInfo = { title: fallbackName, author: 'Unknown', description: '', previewUrl: null }
+
+  if (!jsonPath || !fs.existsSync(jsonPath)) return defaultInfo
+
+  const jsonContent = fs.readFileSync(jsonPath, 'utf-8')
+
+  try {
+    const fixedContent = jsonContent
+      .replace(/https:\s+\/\//g, 'https://')
+      .replace(/[\r\n]+/g, ' ')
+      .replace(/,\s*}/g, '}')
+
+    const parsed = JSON.parse(fixedContent)
+    return {
+      title: parsed.Title || fallbackName,
+      author: parsed.Author || 'Unknown',
+      description: parsed.Description || '',
+      previewUrl: parsed.PreviewUrl || null
+    }
+  } catch (e) {
+    const titleMatch = jsonContent.match(/"Title"\s*:\s*"([^"]+)"/)
+    const authorMatch = jsonContent.match(/"Author"\s*:\s*"([^"]+)"/)
+    const previewMatch = jsonContent.match(/"PreviewUrl"\s*:\s*"([^"]+)"/)
+
+    return {
+      title: titleMatch?.[1] || fallbackName,
+      author: authorMatch?.[1] || 'Unknown',
+      description: '',
+      previewUrl: previewMatch?.[1]?.replace(/https:\s+\/\//, 'https://') || null
+    }
+  }
+}
+
+async function downloadPreviewImage(url, folderPath) {
+  return new Promise((resolve) => {
+    try {
+      const ext = url.split('.').pop().split('?')[0] || 'jpg'
+      const destPath = path.join(folderPath, `preview.${ext}`)
+
+      if (fs.existsSync(destPath)) {
+        resolve(destPath)
+        return
+      }
+
+      const protocol = url.startsWith('https') ? https : http
+      const file = fs.createWriteStream(destPath)
+
+      protocol.get(url, { rejectUnauthorized: false }, (response) => {
+        response.pipe(file)
+        file.on('finish', () => {
+          file.close()
+          resolve(destPath)
+        })
+      }).on('error', () => {
+        fs.unlink(destPath, () => { })
+        resolve(null)
+      })
+    } catch (e) {
+      resolve(null)
+    }
+  })
+}
 
 //* Maps reloaden na file change
 let mapFolderWatcher = null
