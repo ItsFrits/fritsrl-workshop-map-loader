@@ -264,12 +264,12 @@ ipcMain.handle('get-maps', async (event, folderPath) => {
       const stat = fs.statSync(fullPath);
 
       if (stat.isDirectory()) {
-        // Zoek recursief naar upk bestand
+        // Zoek recursief naar upk/udk bestand
         const mapData = await findMapInFolder(fullPath, file);
         if (mapData) maps.push(mapData);
       } else if (file.endsWith('.zip')) {
         // Zip bestand uitpakken en zoeken naar upk
-        const mapData = findMapInZip(fullPath, folderPath);
+        const mapData = await findMapInZip(fullPath, folderPath);
         if (mapData) maps.push(mapData);
       }
     }
@@ -334,30 +334,30 @@ async function findMapInFolder(folderPath, folderName) {
   }
 }
 
-function findMapInZip(zipPath, extractBasePath) {
+async function findMapInZip(zipPath, extractBasePath) {
   try {
     const zip = new AdmZip(zipPath)
     const entries = zip.getEntries()
 
-    // Zoek upk bestand in zip
-    const upkEntry = entries.find(e => e.entryName.endsWith('.upk'))
-    if (!upkEntry) return null
+    // Zoek upk en udk bestand in zip
+    const upkEntry = entries.find(e => e.entryName.endsWith('.upk') || e.entryName.endsWith('.udk'));
+    if (!upkEntry) return null;
 
     // Zip uitpakken naar een map met dezelfde naam als de zip
-    const zipName = path.basename(zipPath, '.zip')
-    const extractPath = path.join(extractBasePath, zipName)
+    const zipName = path.basename(zipPath, '.zip');
+    const extractPath = path.join(extractBasePath, zipName);
 
     if (!fs.existsSync(extractPath)) {
-      zip.extractAllTo(extractPath, true)
+      zip.extractAllTo(extractPath, true);
     }
 
     // Verwijder originele zip bestand
-    fs.unlinkSync(zipPath)
+    fs.unlinkSync(zipPath);
 
-    return findMapInFolder(extractPath, zipName)
+    return await findMapInFolder(extractPath, zipName);
   } catch (e) {
-    console.error('Failed to extract zip:', zipPath, e.message)
-    return null
+    console.error('Failed to extract zip:', zipPath, e.message);
+    return null;
   }
 }
 
