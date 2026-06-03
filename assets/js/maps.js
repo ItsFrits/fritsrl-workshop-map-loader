@@ -85,7 +85,18 @@ function createMapCard(map) {
         ${map.author}
       </div>
     </div>
-  `
+  `;
+
+  // Download preview op de achtergrond als er geen lokale afbeelding is
+  if (!map.image && map.previewUrl) {
+    window.electronAPI.downloadPreview(map.previewUrl, map.path).then(cachedPath => {
+      if (cachedPath) {
+        const img = card.querySelector('.map-image');
+        if (img) img.src `file://${cachedPath}`;
+        map.image = cachedPath;
+      }
+    })
+  }
 
   card.addEventListener('click', (e) => {
     if (!e.target.closest('.favourite-button') && !e.target.closest('.edit-button')) {
@@ -125,23 +136,40 @@ function renderAllMaps(maps) {
   if (countEl) countEl.textContent = `(${maps.length})`
 }
 
+let isLoadingMaps = false;
+
 async function loadMaps() {
-  if (!mapsFolder) return
+  if (!mapsFolder) return;
+  if (isLoadingMaps) return;
 
-  const result = await window.electronAPI.getMaps(mapsFolder)
-  if (!result.success) return console.error(result.error)
+  isLoadingMaps = true;
 
-  currentMaps = result.maps
-  renderAllMaps(currentMaps)
-  loadRecentlyPlayed()
+  try {
+    const result = await window.electronAPI.getMaps(mapsFolder);
+    if (!result.success) return console.error(result.error);
 
-  // Start folder watcher
-  await window.electronAPI.watchMapsFolder(mapsFolder)
+    currentMaps = result.maps;
+    renderAllMaps(currentMaps);
+    loadRecentlyPlayed();
+
+    // Start folder watcher
+    await window.electronAPI.watchMapsFolder(mapsFolder);
+  } finally {
+    isLoadingMaps = false;
+  }
 }
 
 // Automatisch herladen wanneer folder verandert
+let loadMapsTimeout = null;
+
 window.electronAPI.onMapsFolderChanged(() => {
-  loadMaps()
+  // Annuleer vorige timeout als die er nog is
+  if (loadMapsTimeout) clearTimeout(loadMapsTimeout);
+
+  // Wacht 1 seconde voordat maps worden herladen
+  loadMapsTimeout = setTimeout(() => {
+    loadMaps();
+  }, 1000)
 })
 
 async function loadMap(map) {

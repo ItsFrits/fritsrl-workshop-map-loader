@@ -303,25 +303,19 @@ function findUpkRecursive(dirPath, depth = 0) {
 }
 
 async function findMapInFolder(folderPath, folderName) {
-  const filesInFolder = fs.readdirSync(folderPath)
+  const filesInFolder = fs.readdirSync(folderPath);
 
-  const upkFile = findUpkRecursive(folderPath)
-  if (!upkFile) return null
+  const upkFile = findUpkRecursive(folderPath);
+  if (!upkFile) return null;
 
   // Afbeelding zoeken - direct in map
-  const imageFile = filesInFolder.find(f => f.match(/\.(jpg|jpeg|png|webp)$/i))
-  const jsonFile = filesInFolder.find(f => f.endsWith('.json'))
+  const imageFile = filesInFolder.find(f => f.match(/\.(jpg|jpeg|png|webp)$/i));
+  const jsonFile = filesInFolder.find(f => f.endsWith('.json'));
 
-  const mapInfo = parseMapJson(jsonFile ? path.join(folderPath, jsonFile) : null, folderName)
+  const mapInfo = parseMapJson(jsonFile ? path.join(folderPath, jsonFile) : null, folderName);
 
   // Lokale afbeelding > previewUrl uit JSON > null (placeholder)
-  let image = imageFile ? path.join(folderPath, imageFile) : null
-
-  // Als er geen lokale afbeelding is maar wel een previewUrl, download dan de afbeelding
-  if (!image && mapInfo.previewUrl) {
-    const cachedImage = await downloadPreviewImage(mapInfo.previewUrl, folderPath);
-    if (cachedImage) image = cachedImage;
-  }
+  let image = imageFile ? path.join(folderPath, imageFile) : null;
 
   return {
     name: mapInfo.title,
@@ -333,6 +327,12 @@ async function findMapInFolder(folderPath, folderName) {
     previewUrl: mapInfo.previewUrl
   }
 }
+
+ipcMain.handle('download-preview', async (event, { url, folderPath }) => {
+  const result = await downloadPreviewImage(url, folderPath);
+
+  return result;
+})
 
 async function findMapInZip(zipPath, extractBasePath) {
   try {
