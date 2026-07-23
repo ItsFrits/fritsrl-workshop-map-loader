@@ -71,6 +71,7 @@
   <script src="assets/js/autocycle.js" defer></script>
   <script src="assets/js/search.js" defer></script>
   <script src="assets/js/settings.js" defer></script>
+  <script src="assets/js/tutorial.js" defer></script>
   <script src="assets/js/app.js" defer></script>
   <script src="assets/js/updater.js" defer></script>
 </head>
@@ -263,12 +264,58 @@
             <script
               type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#e2b3ff', 'I3J81ZS6IK'); kofiwidget2.draw();</script>
           </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <span class="setting-label">Discord</span>
+              <span class="setting-description">Join the community, report bugs, and suggest features</span>
+            </div>
+            <a href="https://discord.gg/gpUXvtWYyD" target="_blank" class="btn-discord">
+              <i class="bi bi-discord"></i>
+              Join the server
+            </a>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3>Help</h3>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <span class="setting-label">Tutorial</span>
+              <span class="setting-description">View the getting started guide again</span>
+            </div>
+            <button class="btn-setting-select" id="btn-show-tutorial">
+              <i class="bi bi-question-circle"></i>
+              Show tutorial
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
   <div class="notifications" id="notifications"></div>
+
+  <div class="modal-overlay" id="tutorial-modal">
+    <div class="modal tutorial-modal">
+      <div class="tutorial-image-wrap">
+        <img class="tutorial-image" src="" alt="">
+      </div>
+      <div class="tutorial-content">
+        <h2 class="tutorial-title"></h2>
+        <p class="tutorial-description"></p>
+      </div>
+      <div class="tutorial-footer">
+        <button class="tutorial-dont-show">Don't show again</button>
+        <div class="tutorial-dots"></div>
+        <div class="tutorial-nav">
+          <button class="tutorial-prev">Previous</button>
+          <button class="tutorial-next">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
 
 </html>

@@ -96,6 +96,7 @@ document.getElementById('btn-select-rl-path').addEventListener('click', async ()
   }
 })
 
+//* Auto-cycle shuffle mode
 document.querySelectorAll('#shuffle-mode .toggle-option').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('#shuffle-mode .toggle-option').forEach(b => b.classList.remove('active'))
@@ -106,3 +107,9 @@ document.querySelectorAll('#shuffle-mode .toggle-option').forEach(btn => {
 
 const savedShuffleMode = localStorage.getItem('shuffleMode') || 'all'
 document.querySelector(`#shuffle-mode [data-value="${savedShuffleMode}"]`)?.classList.add('active')
+
+//* Show tutorial button
+document.getElementById('btn-show-tutorial').addEventListener('click', () => {
+  closeSettingsModal()
+  showTutorial()
+})

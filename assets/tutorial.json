@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Welcome to FritsRL Workshop Map Loader!",
+    "description": "This app lets you load custom Rocket League workshop maps in just one click. Let's get you set up in a few quick steps.",
+    "image": "assets/images/tutorial/welcome.png"
+  },
+  {
+    "title": "Set up your maps folder",
+    "description": "Click the settings icon in the top right to open Settings. Here you can select the folder where your workshop maps are stored. The app will automatically detect your old BakkesMod mods folder if you have one.",
+    "image": "assets/images/tutorial/settings.png"
+  },
+  {
+    "title": "Loading a map",
+    "description": "Click on any map card to instantly load it into Rocket League. The map replaces the Underpass map, so just go to Freeplay or a Private Match and select Underpass to play it.",
+    "image": "assets/images/tutorial/load-map.png"
+  },
+  {
+    "title": "Auto-Cycle",
+    "description": "Drag maps from your library into the Auto-Cycle queue on the right. Press Start to load the first map, then press Next Map to cycle through your queue. Great for training routines!",
+    "image": "assets/images/tutorial/auto-cycle.png"
+  },
+  {
+    "title": "You're all set!",
+    "description": "That's everything you need to know. If you run into any issues or have suggestions, join the Discord community. Have fun!",
+    "image": "assets/images/tutorial/done.png"
+  }
+]

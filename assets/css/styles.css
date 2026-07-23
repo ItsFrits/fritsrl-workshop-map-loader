@@ -435,6 +435,28 @@ body {
                 }
               }
             }
+
+            /* Discord button */
+            .btn-discord {
+              background: #5865F2;
+              color: white;
+              border: none;
+              border-radius: 8px;
+              padding: 8px 15px;
+              cursor: pointer;
+              font-size: 13px;
+              font-weight: 500;
+              transition: var(--transition-speed);
+              flex-shrink: 0;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              text-decoration: none;
+
+              &:hover {
+                background: #4752C4;
+              }
+            }
           }
         }
       }
@@ -549,6 +571,121 @@ body {
   }
 }
 
+/** Tutorial */
+.tutorial-modal {
+  width: 650px;
+  max-width: 90vw;
+  overflow: hidden;
+
+  .tutorial-image-wrap {
+    width: 100%;
+    height: 300px;
+    background: var(--tertiary-bg-color);
+    overflow: hidden;
+
+    .tutorial-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .tutorial-content {
+    padding: 25px 25px 10px;
+
+    .tutorial-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--primary-text-color);
+    }
+
+    .tutorial-description {
+      font-size: 14px;
+      color: var(--secondary-text-color);
+      line-height: 1.6;
+    }
+  }
+
+  .tutorial-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 25px 25px;
+    gap: 15px;
+
+    .tutorial-dont-show {
+      background: none;
+      border: none;
+      color: var(--secondary-text-color);
+      font-size: 13px;
+      cursor: pointer;
+      transition: var(--transition-speed);
+      white-space: nowrap;
+
+      &:hover {
+        color: white;
+      }
+    }
+
+    .tutorial-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--border-color-hover);
+        transition: var(--transition-speed);
+
+        &.active {
+          background: var(--primary-color);
+          width: 20px;
+          border-radius: 4px;
+        }
+      }
+    }
+
+    .tutorial-nav {
+      display: flex;
+      gap: 10px;
+
+      button {
+        border: 1px solid var(--border-color);
+        background: var(--tertiary-bg-color);
+        color: white;
+        border-radius: 8px;
+        padding: 8px 16px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        transition: var(--transition-speed);
+
+        &:hover {
+          border-color: var(--border-color-hover);
+          background: var(--quaternary-bg-color);
+        }
+
+        &:disabled {
+          opacity: 0.4;
+          cursor: not-allowed;
+        }
+
+        &:last-child {
+          background: var(--primary-color);
+          color: var(--primary-text-color-dark);
+          border-color: transparent;
+
+          &:hover {
+            opacity: 0.85;
+          }
+        }
+      }
+    }
+  }
+}
 
 @keyframes toastShow {
   0% {
