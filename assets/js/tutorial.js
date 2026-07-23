@@ -2,10 +2,11 @@ let tutorialSteps = []
 let tutorialCurrentStep = 0
 
 async function initTutorial() {
-  // Niet tonen als gebruiker "don't show again" heeft geklikt
   if (localStorage.getItem('tutorialDone') === 'true') return
+  showTutorial()
+}
 
-  // Tutorial stappen laden uit JSON
+async function showTutorial() {
   try {
     const response = await fetch('assets/tutorial.json')
     tutorialSteps = await response.json()
@@ -14,10 +15,6 @@ async function initTutorial() {
     return
   }
 
-  showTutorial()
-}
-
-function showTutorial() {
   const modal = document.getElementById('tutorial-modal')
   modal.classList.add('open')
   renderTutorialStep(0)

@@ -427,6 +427,13 @@ body {
               }
             }
 
+            .support-buttons {
+              display: flex;
+              gap: 10px;
+              align-items: center;
+              flex-shrink: 0;
+            }
+
             /* Ko-fi Support Button */
             .btn-container {
               .kofi-button {
@@ -442,7 +449,7 @@ body {
               color: white;
               border: none;
               border-radius: 8px;
-              padding: 8px 15px;
+              padding: 12px 15px;
               cursor: pointer;
               font-size: 13px;
               font-weight: 500;
